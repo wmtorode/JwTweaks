@@ -25,7 +25,9 @@ public class TravelContractFixer
         bool isTravelContract = sys.ID != sim.CurSystem.ID;
         
         // because HBS never thought to preserve this data, it gets lost on save/load breaking travel contracts...fml
-        if (isTravelContract || forced)
+        // check map is not empty, Wiic tries to simulate travel contracts and self trigger them, but leaves maps empty
+        // for these pretend TCs skip over processing them
+        if ((isTravelContract || forced) && (!string.IsNullOrEmpty(contract.mapPath) && !string.IsNullOrEmpty(contract.mapName)))
         {
             contract.Override.travelOnly = true;
             
